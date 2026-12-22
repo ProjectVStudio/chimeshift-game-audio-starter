@@ -1,0 +1,10 @@
+config_version=5
+[application]
+config/name="ChimeShift scene music example"
+run/main_scene="res://Godot/main.tscn"
+config/features=PackedStringArray("4.2")
+[display]
+window/size/viewport_width=420
+window/size/viewport_height=514
+[rendering]
+renderer/rendering_method="gl_compatibility"

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scene music · ChimeShift</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0,#143b3d,transparent 70%),#08171e;color:#fff5df;font:16px/1.5 system-ui,sans-serif;min-height:100vh}
+main{max-width:775px;margin:auto;padding:clamp(24px,6vw,70px) 20px}
+header,footer,.line,.options,.effects{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{font:700 23px Georgia,serif}
+header span{color:#8ce5d1}
+small,h2,button span{font:600 12px/1.5 system-ui;letter-spacing:.1em;text-transform:uppercase;color:#a2c5c4}
+h1{font:normal clamp(36px,6vw,58px)/1.07 Georgia,serif;margin:32px 0 16px;letter-spacing:-.025em;text-wrap:balance}
+em{color:#ffcb79}
+p,footer{color:#c2d8d5;margin:0 0 24px}
+h2{margin:25px 0 12px}
+button{flex:1;border:1px solid #457073;border-radius:14px;background:#143137;font:650 17px/1.3 system-ui;color:inherit;cursor:pointer;text-align:left;padding:16px;transition:background .15s}
+button:hover{border-color:#8ce5d1}
+button:focus-visible,a:focus-visible{outline:3px solid #ffcb79;outline-offset:4px}
+button[aria-pressed=true]{background:#ffcb79;border-color:#ffcb79;color:#0b2727}
+button[aria-pressed=true] span{color:inherit}
+button span{display:block;font-size:11px;margin-top:6px}
+svg{width:100%;max-height:64px;display:block;color:#8ce5d1;margin-bottom:12px}
+button[aria-pressed=true] svg{color:inherit}
+.line{margin:24px 0 10px;color:#9bf0dc;font-variant-numeric:tabular-nums}
+#stop{flex:none;background:transparent;padding:10px 15px;font-size:15px}
+#fx{min-height:30px;margin-top:8px;color:#ffcb79;font-size:14px}
+progress{border:0;display:block;height:5px;width:100%;accent-color:#83eacf}
+progress::-webkit-progress-bar{background:#294348}
+progress::-webkit-progress-value{background:#83eacf}
+footer{font-size:14px;margin-top:24px;padding-top:16px;border-top:1px solid #375458;flex-wrap:wrap}
+a{color:#a7f6e4}
+@media(max-width:560px){.options,.effects{gap:6px}button{padding:12px 7px;font-size:15px}button span{font-size:10px;letter-spacing:0}svg{height:35px}header small{font-size:10px}.line{font-size:14px}header{font-size:20px}h1{margin-top:24px}}
+</style>
+</head>
+<body>
+<main>
+<header><div><span>♫</span> ChimeShift</div><small>Game audio starter</small></header>
+<h1>One melody. <em>Three scenes.</em></h1>
+<p>Start with Explore. Switch to Battle, then Boss. Listen for the same tune under the faster drums.</p>
+<h2>Music · 8 second loops</h2>
+<div class="options">
+<button data-scene="explore" aria-pressed="false"><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M1 49Q30 37 42 25T84 39T159 30M1 58Q35 44 68 51T159 42" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="112" cy="16" r="11" fill="currentColor"/></svg>Explore<span>Soft keys</span></button>
+<button data-scene="battle" aria-pressed="false"><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M2 50L32 32L42 36L64 9L87 27L112 12L158 50M28 55L67 31L75 39L84 35L126 55" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="139" cy="13" r="7" fill="currentColor"/></svg>Battle<span>Drums enter</span></button>
+<button data-scene="boss" aria-pressed="false"><svg viewBox="0 0 160 60" aria-hidden="true"><path d="M2 57L26 42L37 50L61 13L67 23L80 3L98 31L110 21L136 49L147 37L159 54M40 56L73 33L80 45L89 37L119 56" stroke="currentColor" stroke-width="2" fill="none"/><path d="M74 55L80 46L86 55" fill="currentColor"/></svg>Boss<span>Fast pulse</span></button>
+</div>
+<div class="line"><strong id="status" role="status">Choose a scene to begin.</strong><button id="stop">■ Stop all</button></div>
+<progress id="position" value="0" max="1" aria-label="Track position"></progress>
+<h2>Ending &amp; sound effects</h2>
+<div class="effects">
+<button data-scene="victory" aria-pressed="false">Victory<span>Ends music</span></button>
+<button data-fx="pickup">Pickup<span>Over music</span></button>
+<button data-fx="dash">Dash<span>Over music</span></button>
+</div>
+<div id="fx" role="status"></div>
+<footer><span>120 BPM · D minor · 4 bars</span><a href="https://projectvstudio.itch.io/chimeshift" target="_blank" rel="noopener noreferrer">Try the melody editor ↗</a></footer>
+</main>
+<script src="music.js"></script>
+</body></html>

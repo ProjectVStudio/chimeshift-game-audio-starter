@@ -1,0 +1,8 @@
+# Editor output
+.godot/
+*.import
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+render-test/

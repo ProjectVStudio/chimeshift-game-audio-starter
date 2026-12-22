@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Godot/main.gd" id="1_demo"]
+
+[node name="SceneMusic" type="VBoxContainer"]
+offset_left = 36.0
+offset_top = 32.0
+offset_right = 384.0
+offset_bottom = 384.0
+theme_override_constants/separation = 10
+script = ExtResource("1_demo")
